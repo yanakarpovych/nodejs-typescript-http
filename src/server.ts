@@ -48,7 +48,7 @@ const POSTS: Post[] = [
   {
     id: 1,
     title: "This is a post title",
-    body: "orem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+    body: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
     userId: 1,
   },
 ];
@@ -107,6 +107,24 @@ const parseJSON = (
 };
 
 server.beforeEach(parseJSON);
+
+server.beforeEach((req, res, next) => {
+  const routes = ["/", "/login", "/profile", "/new-post"];
+
+  if (req.url && routes.includes(req.url) && req.method === "GET") {
+    return res.status(200).sendFile("./public/index.html", "text/html");
+  }
+
+  next();
+});
+
+server.route("get", "/styles.css", (req, res) =>
+  res.sendFile("./public/styles.css", "text/css"),
+);
+
+server.route("get", "/scripts.js", (req, res) =>
+  res.sendFile("./public/scripts.js", "text/javascript"),
+);
 
 // ------ JSON Routes ------ //
 
