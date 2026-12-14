@@ -6,12 +6,12 @@ import {
 } from "node:http";
 import { open } from "node:fs/promises";
 
-type ButterRequest = IncomingMessage & {
+export type ButterRequest = IncomingMessage & {
   body?: unknown;
   userId?: number;
 };
 
-type ButterResponse = ServerResponse & {
+export type ButterResponse = ServerResponse & {
   sendFile: (path: string, mime: string) => Promise<void>;
   status: (code: number) => ButterResponse;
   json: (data: unknown) => void;
